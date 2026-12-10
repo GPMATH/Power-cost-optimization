@@ -1,0 +1,25 @@
+name: Historical 2025 MATLAB backtest
+on:
+  push:
+    paths:
+      - 'backtest_2025.m'
+      - '.github/workflows/backtest.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2024b
+      - uses: matlab-actions/run-command@v2
+        with:
+          command: backtest_2025
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-2025-backtest
+          path: backtest_results/
+          if-no-files-found: error
