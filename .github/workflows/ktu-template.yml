@@ -1,0 +1,21 @@
+name: Retrieve KTU presentation template
+on:
+  push:
+    paths:
+      - '.github/workflows/ktu-template.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download official public KTU branding slides
+        run: |
+          curl -fL --retry 2 --max-time 60 'https://en.ktu.edu/wp-content/uploads/sites/5/2025/09/KTU-Branding-Slides.pptx' -o KTU-Branding-Slides.pptx
+          unzip -t KTU-Branding-Slides.pptx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KTU-original-template
+          path: KTU-Branding-Slides.pptx
+          if-no-files-found: error
